@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "scope": "CAI_GLOBAL",
+  "snapshot_id": "CAI-SNAP-7D5B2650B612BCAF8AD0",
+  "snapshot_version": "2.0",
+  "validation_version": "1.1",
+  "status": "OK",
+  "counts": {
+    "sources": 2,
+    "entities": 43,
+    "countries": 85,
+    "relations": 414,
+    "relation_keys": 413,
+    "semantic_queue": 0,
+    "structural_errors": 0,
+    "entities_with_relations": 43,
+    "entities_without_relations": 0,
+    "statistics_records": 226,
+    "statistics_source_rows": 437,
+    "statistics_dimension_attestations": 435,
+    "statistics_dual_source_records": 209,
+    "statistics_single_source_records": 17,
+    "statistics_conflict_records": 4,
+    "statistics_unassigned_country_records": 14,
+    "statistics_lexicon_only_country_records": 1,
+    "statistics_multirow_dimension_attestations": 2,
+    "statistics_semantic_queue": 0,
+    "statistics_entities": 43,
+    "statistics_countries": 63,
+    "statistics_lexicon_only_countries": 1
+  },
+  "entities_without_relations": [],
+  "statistics_lexicon_only_country_ids": [
+    "CAI-P-ER"
+  ],
+  "component_hashes": {
+    "fonti": "7070FA974446A7847F881576FA57854D85B14FA8B6C9DB9F54CA04272C92EB2E",
+    "enti": "23F181D9201E1F0347DF4D44DF4AD16EA0D00EFD7A4C50E38115A283A1AEDE7E",
+    "paesi": "44E894365BEA092A98D44ED996C4B831B765DD4608E7F4FAF031BA1F0FCCA225",
+    "ente_paese": "5ED183EE30CC63977B168F17D0DFD7FE1C8178EE3917A4049A3FB578D42E4EE5",
+    "statistiche": "6BE68A3414046EEA1C0B9C31F690400C049C916DC59D75DE8C4F6024FB2FEFE7"
+  }
+}

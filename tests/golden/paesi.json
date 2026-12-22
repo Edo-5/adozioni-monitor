@@ -1,0 +1,1824 @@
+{
+  "schema_version": "1.0",
+  "scope": "CAI_GLOBAL",
+  "registry_version": "1.0",
+  "country_id_version": "1.0",
+  "countries": [
+    {
+      "country_id": "CAI-P-AL",
+      "country_code": "AL",
+      "nome_canonico": "Albania",
+      "nomi_fonte": [
+        "ALBANIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-1B21DBC2E0C98933BD1B",
+        "CAI-R-3E52980A530D0F291BBB",
+        "CAI-R-70F0F9637F80AB05D639",
+        "CAI-R-7FE73F04A03A4957F03C",
+        "CAI-R-81BEFE0DCB25654BD9FF"
+      ]
+    },
+    {
+      "country_id": "CAI-P-AM",
+      "country_code": "AM",
+      "nome_canonico": "Armenia",
+      "nomi_fonte": [
+        "ARMENIA"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-01DD404687A77D34D6A8",
+        "CAI-R-2378061D5D3AF35426CB",
+        "CAI-R-80D2043630876E41DF14"
+      ]
+    },
+    {
+      "country_id": "CAI-P-AO",
+      "country_code": "AO",
+      "nome_canonico": "Angola",
+      "nomi_fonte": [
+        "ANGOLA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-D00AF3413BB355DE0FFD"
+      ]
+    },
+    {
+      "country_id": "CAI-P-AZ",
+      "country_code": "AZ",
+      "nome_canonico": "Azerbaigian",
+      "nomi_fonte": [
+        "AZERBAIGIAN"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-1EC2914CFC47226FA4B7",
+        "CAI-R-85BB4B41F1BA05BB348C"
+      ]
+    },
+    {
+      "country_id": "CAI-P-BA",
+      "country_code": "BA",
+      "nome_canonico": "Bosnia ed Erzegovina",
+      "nomi_fonte": [
+        "BOSNIA ED ERZEGOVINA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-004B468BF30F96793044",
+        "CAI-R-2F3371E18FAFBB5071E7"
+      ]
+    },
+    {
+      "country_id": "CAI-P-BF",
+      "country_code": "BF",
+      "nome_canonico": "Burkina Faso",
+      "nomi_fonte": [
+        "BURKINA FASO"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-12FDE36CA7A8B90CA1FC",
+        "CAI-R-39F19129A7BBA4C1C878",
+        "CAI-R-3E2F05D9FD1D4E850D12",
+        "CAI-R-6BAD69FF7124F5ADF408",
+        "CAI-R-9C0DCA206CAE3DA043AE",
+        "CAI-R-C85DA692C21D8F29BB95",
+        "CAI-R-DEF2915A663ACD6252BD",
+        "CAI-R-F5080A21D666489A7F6B"
+      ]
+    },
+    {
+      "country_id": "CAI-P-BG",
+      "country_code": "BG",
+      "nome_canonico": "Bulgaria",
+      "nomi_fonte": [
+        "BULGARIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-0EA95CD9610C32B14560",
+        "CAI-R-0F8E6B6C01C122EA8497",
+        "CAI-R-17E8183F2C3CE7C387CD",
+        "CAI-R-1CE18FBFE10E6900759A",
+        "CAI-R-2F04FF8C92E34E90525B",
+        "CAI-R-2F36D0D7F295EAA3F93C",
+        "CAI-R-33ECE68BC4E761A6CB21",
+        "CAI-R-98D1F9CACAC0E851E0B8",
+        "CAI-R-98EE30E2066CDD6ED20D",
+        "CAI-R-A5B1C773E3754D519048",
+        "CAI-R-A86690E217F653871278",
+        "CAI-R-B3268764643B118796E9",
+        "CAI-R-B6524401A98268612077",
+        "CAI-R-E36136F789278AD53905",
+        "CAI-R-F1648C1DB48B7D035141",
+        "CAI-R-FC1980FCBDE49577BC17"
+      ]
+    },
+    {
+      "country_id": "CAI-P-BI",
+      "country_code": "BI",
+      "nome_canonico": "Burundi",
+      "nomi_fonte": [
+        "BURUNDI"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-1FF2E71716C2CB764FBD",
+        "CAI-R-4472C2B7C90F5939A0D1",
+        "CAI-R-480B0BE43234D9DFA5A0",
+        "CAI-R-7C4381DD02D49D3D7144",
+        "CAI-R-A6315EE5A90A072D4B4C",
+        "CAI-R-A7BE4A5FEA485E54383D",
+        "CAI-R-E5CE68F679066B42C3B3"
+      ]
+    },
+    {
+      "country_id": "CAI-P-BJ",
+      "country_code": "BJ",
+      "nome_canonico": "Benin",
+      "nomi_fonte": [
+        "BENIN"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-012117D91DA186858D88",
+        "CAI-R-1463D94C0A24F84B27A0",
+        "CAI-R-623E98B1160BF985FCEF",
+        "CAI-R-9305B31924ABC12D5A3D"
+      ]
+    },
+    {
+      "country_id": "CAI-P-BO",
+      "country_code": "BO",
+      "nome_canonico": "Bolivia",
+      "nomi_fonte": [
+        "BOLIVIA"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-11DAA9F1B76C1678B19A",
+        "CAI-R-2655FFF07E87E32C674A",
+        "CAI-R-285F436A8A882DDCDF46",
+        "CAI-R-5DA5EB6C572FF7FDC45F",
+        "CAI-R-5E084B64FF6C7331D236",
+        "CAI-R-6945BD0DECDEDD49C7D2",
+        "CAI-R-6A7F9C5BF606B5759A59",
+        "CAI-R-8976933151EE54090A5C",
+        "CAI-R-89D4AEEB5FD7D2CBBACE",
+        "CAI-R-96ACF7CC2D9DCDBFA21E",
+        "CAI-R-96EB9F71AE57A4770D43",
+        "CAI-R-BFE7488449B745777C3F",
+        "CAI-R-CC4524ED740BCFA386B6",
+        "CAI-R-EB6B5D277B090B79673F"
+      ]
+    },
+    {
+      "country_id": "CAI-P-BR",
+      "country_code": "BR",
+      "nome_canonico": "Brasile",
+      "nomi_fonte": [
+        "BRASILE"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-12869C56C58BCD406CD6",
+        "CAI-R-26FC75F36393F22ABC6D",
+        "CAI-R-28BBCA8A22D012532DE2",
+        "CAI-R-3DD84AC26EB3D96779B4",
+        "CAI-R-51239B0D9161728D0265",
+        "CAI-R-5B03664FC76AC2D6BF3D",
+        "CAI-R-636B3326E91A2DDB90ED",
+        "CAI-R-8B5F42311618F8420078",
+        "CAI-R-8CFE4C3C068651043C10",
+        "CAI-R-9FF0DEDBF588CD273200",
+        "CAI-R-A0D9B96E0AFF095D4174",
+        "CAI-R-B39E7A3AFCCF9E71AEE0",
+        "CAI-R-C70CD5CCA86BA1C7C933",
+        "CAI-R-E907AC93E95C7B2D3A4B"
+      ]
+    },
+    {
+      "country_id": "CAI-P-BY",
+      "country_code": "BY",
+      "nome_canonico": "Bielorussia",
+      "nomi_fonte": [
+        "BIELORUSSIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-3253DE6A1FA4D9228499",
+        "CAI-R-9F4E73D6111E283102E9",
+        "CAI-R-A2F7F3C4F515FCB7036A",
+        "CAI-R-DAEE8EC1D5F389E8E11E"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CD",
+      "country_code": "CD",
+      "nome_canonico": "Congo - Kinshasa",
+      "nomi_fonte": [
+        "REPUBBLICA DEMOCRATICA DEL CONGO"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-04E7CF879CA9C7EF86CE",
+        "CAI-R-25F76D7FF8BA4ED35A71",
+        "CAI-R-4766D211223D462C1682",
+        "CAI-R-78233E496292F08DED1A",
+        "CAI-R-B8FDB7D62383018B6260",
+        "CAI-R-CA06374AAD3440439A3A",
+        "CAI-R-E68854CA949DD2DDBF5A"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CG",
+      "country_code": "CG",
+      "nome_canonico": "Congo-Brazzaville",
+      "nomi_fonte": [
+        "REPUBBLICA DEL CONGO"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-32788033F83AEED0C8D7",
+        "CAI-R-64AF20CB0B5CF505679F",
+        "CAI-R-874C8D24F65073039372",
+        "CAI-R-99D2DA45E3840C188992",
+        "CAI-R-AA9CC212DC7864A129B9",
+        "CAI-R-F827A1B7798FD2890D88"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CI",
+      "country_code": "CI",
+      "nome_canonico": "Costa d’Avorio",
+      "nomi_fonte": [
+        "COSTA D'AVORIO"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-50157AA5922BA9C67C4C",
+        "CAI-R-6944F8A6908D8EF086BB",
+        "CAI-R-6DD382A07895BC3D74CD",
+        "CAI-R-9D5602E39112F3514044",
+        "CAI-R-FC08E3F407F7A8FCEF24"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CL",
+      "country_code": "CL",
+      "nome_canonico": "Cile",
+      "nomi_fonte": [
+        "CILE"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-1E53F83C6BE2B8C2FAEE",
+        "CAI-R-7F3397171924AEDAD815",
+        "CAI-R-8588DE66F9454501AC1E",
+        "CAI-R-8D083A3560EC79A470DA",
+        "CAI-R-AE7B455C7044236E00A6",
+        "CAI-R-DD48ABB96E0222F0DFBF",
+        "CAI-R-FC4609D0CAD251B91C6C"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CM",
+      "country_code": "CM",
+      "nome_canonico": "Camerun",
+      "nomi_fonte": [
+        "CAMERUN"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-3BACD763209E866D74DA"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CN",
+      "country_code": "CN",
+      "nome_canonico": "Cina",
+      "nomi_fonte": [
+        "CINA"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-07FFE163A55492FB7C51",
+        "CAI-R-5009540D8FC20C860A08",
+        "CAI-R-817000339D0248933547",
+        "CAI-R-B1CEB6295875162AE8E6",
+        "CAI-R-EEA59C9490F7B5B29DC0"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CO",
+      "country_code": "CO",
+      "nome_canonico": "Colombia",
+      "nomi_fonte": [
+        "COLOMBIA"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-02882D34737C8AEFC89B",
+        "CAI-R-1FE44A74AE2D5898B389",
+        "CAI-R-28B9A6FA895E72E82F1C",
+        "CAI-R-2A9A4578424463F637B9",
+        "CAI-R-30C0220E4090A5F28566",
+        "CAI-R-4E20CBFBB3A90EAB2CE8",
+        "CAI-R-664C2AD8D8F166361E69",
+        "CAI-R-66B026584C4854CA923D",
+        "CAI-R-68077C9A8CFA1E250201",
+        "CAI-R-7074BACA15180B3D5DED",
+        "CAI-R-78139A911B5039D2ABC9",
+        "CAI-R-7B3A35628365C8A83C48",
+        "CAI-R-9BF758C830570FD9BF80",
+        "CAI-R-9D9D65C1ED9D6FF0B982",
+        "CAI-R-AE3B9E1E5C7EAED6418F",
+        "CAI-R-D7F7CA769A6364D92C2A",
+        "CAI-R-DECEEADC398139ADFD6C",
+        "CAI-R-DF54684B57F619393DB0",
+        "CAI-R-E3171D5D26FDD958D7AF",
+        "CAI-R-F1302A1A0C067FAC844F",
+        "CAI-R-F7E0AB91BE19DD786E8B"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CR",
+      "country_code": "CR",
+      "nome_canonico": "Costa Rica",
+      "nomi_fonte": [
+        "COSTA RICA"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-124C4BE14F4EA0D77D40",
+        "CAI-R-129475A5212C9E183BAC",
+        "CAI-R-90F1BC395D2382F0F3AC",
+        "CAI-R-DE63DDA6FD3896B0A877"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CV",
+      "country_code": "CV",
+      "nome_canonico": "Capo Verde",
+      "nomi_fonte": [
+        "CAPO VERDE"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-23C1ADC175A175C59F8C",
+        "CAI-R-8ABE710FD1927A59883F"
+      ]
+    },
+    {
+      "country_id": "CAI-P-CZ",
+      "country_code": "CZ",
+      "nome_canonico": "Cechia",
+      "nomi_fonte": [
+        "REPUBBLICA CECA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-D0CEDA4695A7AD9EAD42"
+      ]
+    },
+    {
+      "country_id": "CAI-P-DO",
+      "country_code": "DO",
+      "nome_canonico": "Repubblica Dominicana",
+      "nomi_fonte": [
+        "REPUBBLICA DOMINICANA"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-41B3F6D069A391C27401",
+        "CAI-R-92165A245582399A3845",
+        "CAI-R-F5670E80719B18B1E07A"
+      ]
+    },
+    {
+      "country_id": "CAI-P-EC",
+      "country_code": "EC",
+      "nome_canonico": "Ecuador",
+      "nomi_fonte": [
+        "ECUADOR"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-45617E67902B69D43003",
+        "CAI-R-4865A4C6FFA28D3EE625",
+        "CAI-R-549B3A10699FF8B8F965",
+        "CAI-R-589E218DE5E5376A5D32",
+        "CAI-R-7A576009C155DC3E3430",
+        "CAI-R-88787C3B56835A824474",
+        "CAI-R-BBDE639B08CFB9AB0141",
+        "CAI-R-CFFA74B071FD1A2076D0"
+      ]
+    },
+    {
+      "country_id": "CAI-P-ET",
+      "country_code": "ET",
+      "nome_canonico": "Etiopia",
+      "nomi_fonte": [
+        "ETIOPIA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-3B8146232283EF766953",
+        "CAI-R-77E46D8E4E4F7A73AC4A",
+        "CAI-R-98A47679336D38A6E43D",
+        "CAI-R-BF22B7023E0BD797E081",
+        "CAI-R-DFD1545B8DF521DF893A",
+        "CAI-R-E5EACB39E601332FE296",
+        "CAI-R-F60C330F890CD6562D9D"
+      ]
+    },
+    {
+      "country_id": "CAI-P-GE",
+      "country_code": "GE",
+      "nome_canonico": "Georgia",
+      "nomi_fonte": [
+        "GEORGIA"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-709F665229D558585C5D"
+      ]
+    },
+    {
+      "country_id": "CAI-P-GH",
+      "country_code": "GH",
+      "nome_canonico": "Ghana",
+      "nomi_fonte": [
+        "GHANA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-2FF8AEA9D236278782AD",
+        "CAI-R-413677CE9F78831D23FE",
+        "CAI-R-58338EEF6193DC62C607",
+        "CAI-R-5FD2B84BF97E1B928C42",
+        "CAI-R-7CCA50DF2C4D3AC81036",
+        "CAI-R-9715F7094E5D730F2C2B",
+        "CAI-R-C8A4AD5D8D62CFC44849",
+        "CAI-R-DCE613ADEA2E13626003"
+      ]
+    },
+    {
+      "country_id": "CAI-P-GM",
+      "country_code": "GM",
+      "nome_canonico": "Gambia",
+      "nomi_fonte": [
+        "GAMBIA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-6CED9B271DDB6E35BA2C",
+        "CAI-R-73E5C6303C1CDF0DB45D"
+      ]
+    },
+    {
+      "country_id": "CAI-P-GN",
+      "country_code": "GN",
+      "nome_canonico": "Guinea",
+      "nomi_fonte": [
+        "GUINEA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-FDA3386D2F5979215BA0"
+      ]
+    },
+    {
+      "country_id": "CAI-P-GW",
+      "country_code": "GW",
+      "nome_canonico": "Guinea-Bissau",
+      "nomi_fonte": [
+        "GUINEA-BISSAU"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-2E7381C1622E898F2130",
+        "CAI-R-4F58AD101562140FA114",
+        "CAI-R-C144AD9E4F82DABFA028"
+      ]
+    },
+    {
+      "country_id": "CAI-P-HN",
+      "country_code": "HN",
+      "nome_canonico": "Honduras",
+      "nomi_fonte": [
+        "HONDURAS"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-14100730A91864272A11",
+        "CAI-R-18AFFED71757C9FDBD81",
+        "CAI-R-2849A9EA782D1691240C",
+        "CAI-R-2D1649A58EAD37F059D6",
+        "CAI-R-87AF9773E6A8E934ADEB"
+      ]
+    },
+    {
+      "country_id": "CAI-P-HR",
+      "country_code": "HR",
+      "nome_canonico": "Croazia",
+      "nomi_fonte": [
+        "CROAZIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-0E1B33E6CBF7EAC8BB13",
+        "CAI-R-5B81C34451AEE996969B"
+      ]
+    },
+    {
+      "country_id": "CAI-P-HT",
+      "country_code": "HT",
+      "nome_canonico": "Haiti",
+      "nomi_fonte": [
+        "HAITI"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-34C7EE27770F570DD7B2",
+        "CAI-R-5F41135DDBBCB1C80B24",
+        "CAI-R-634C1829ABD0DFB25A86",
+        "CAI-R-8C5AB0D6C2BA6185D297",
+        "CAI-R-90ED6A41E4B4321ECFBD",
+        "CAI-R-963FD75BD61B806E458D",
+        "CAI-R-DA6D607319364E8E7A8F",
+        "CAI-R-FEC04C087D392B019CB6"
+      ]
+    },
+    {
+      "country_id": "CAI-P-HU",
+      "country_code": "HU",
+      "nome_canonico": "Ungheria",
+      "nomi_fonte": [
+        "UNGHERIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-0D18CD7953585E102D29",
+        "CAI-R-50EA662074C6AAC56C34",
+        "CAI-R-A8743CC575452BEA6667",
+        "CAI-R-B9F964AB8543FB982E8D",
+        "CAI-R-E9D8E4CE321BC23BC675",
+        "CAI-R-EBD070B827E74AA68333"
+      ]
+    },
+    {
+      "country_id": "CAI-P-IN",
+      "country_code": "IN",
+      "nome_canonico": "India",
+      "nomi_fonte": [
+        "INDIA"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-164978A71DD664C6A36C",
+        "CAI-R-2BD5C492523273C9E128",
+        "CAI-R-328F5D4AE7759BEB4542",
+        "CAI-R-42355C0826F22051B5E7",
+        "CAI-R-56A673ABCCAD01BCB2DF",
+        "CAI-R-84352902E0425DF173FF",
+        "CAI-R-86D5E29D11F107A1A78A",
+        "CAI-R-A898D5778C0B4EE0BB6C",
+        "CAI-R-A9DC4CBF34C634BB954B",
+        "CAI-R-BCBE03A46CAC56740A8E",
+        "CAI-R-CB6526D37265B31C730C",
+        "CAI-R-DBA5CF1646FCA106AF0A",
+        "CAI-R-E0115CEF5E632AB1FEC9",
+        "CAI-R-F59A14427131A98DBCB2"
+      ]
+    },
+    {
+      "country_id": "CAI-P-KE",
+      "country_code": "KE",
+      "nome_canonico": "Kenya",
+      "nomi_fonte": [
+        "KENYA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-670C7C7FDA5BB9B1F36C",
+        "CAI-R-8810BC6B71C46F9F0929",
+        "CAI-R-8FE58387EDB7719610FB",
+        "CAI-R-9A4C8A3A801B52FFC1CA",
+        "CAI-R-C2C116C85AA24CE13AB4",
+        "CAI-R-C9BEB4731F644A99559C"
+      ]
+    },
+    {
+      "country_id": "CAI-P-KG",
+      "country_code": "KG",
+      "nome_canonico": "Kirghizistan",
+      "nomi_fonte": [
+        "KIRGHIZISTAN"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-97268BC02148D6A8F6E8",
+        "CAI-R-E5029D48703E9790E307"
+      ]
+    },
+    {
+      "country_id": "CAI-P-KH",
+      "country_code": "KH",
+      "nome_canonico": "Cambogia",
+      "nomi_fonte": [
+        "CAMBOGIA"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-1A0ABF982D57F9EED915",
+        "CAI-R-385739167055585FF46F",
+        "CAI-R-750E4C8E4A75107C09F6",
+        "CAI-R-ABCC32AE87100680D397",
+        "CAI-R-B187ED485187BACB417D",
+        "CAI-R-CA2EEEF990379672D36F",
+        "CAI-R-CB24AF3CC1AE9F711B6E",
+        "CAI-R-ED33F122CAFDC2995F5A"
+      ]
+    },
+    {
+      "country_id": "CAI-P-KR",
+      "country_code": "KR",
+      "nome_canonico": "Corea del Sud",
+      "nomi_fonte": [
+        "COREA DEL SUD"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-C722234774F01477B799"
+      ]
+    },
+    {
+      "country_id": "CAI-P-KZ",
+      "country_code": "KZ",
+      "nome_canonico": "Kazakistan",
+      "nomi_fonte": [
+        "KAZAKISTAN"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-09425A3641339D31ED47",
+        "CAI-R-5382E30EDE59B058CE3A",
+        "CAI-R-563C82145F149173663C",
+        "CAI-R-634C6A151A25A6032108",
+        "CAI-R-7622E5D4C37A7301DA84",
+        "CAI-R-A545C312B9D64E7D4A1F"
+      ]
+    },
+    {
+      "country_id": "CAI-P-LK",
+      "country_code": "LK",
+      "nome_canonico": "Sri Lanka",
+      "nomi_fonte": [
+        "SRI LANKA"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-03EEE5AB33B3ABA4A651",
+        "CAI-R-22C01B3D734454107DDA",
+        "CAI-R-6D3FD56D40EA28838C92",
+        "CAI-R-80FC8A079E05C0221413",
+        "CAI-R-BC03244DE37F54B6B5AD",
+        "CAI-R-FBD9930D97DACAB4B9A6"
+      ]
+    },
+    {
+      "country_id": "CAI-P-LT",
+      "country_code": "LT",
+      "nome_canonico": "Lituania",
+      "nomi_fonte": [
+        "LITUANIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-2E6FB13CAA9E8A18C567",
+        "CAI-R-4AB0D3A4BF798C6C4072",
+        "CAI-R-531808A30129108BC945",
+        "CAI-R-7211215C19D2DB8B406F"
+      ]
+    },
+    {
+      "country_id": "CAI-P-LV",
+      "country_code": "LV",
+      "nome_canonico": "Lettonia",
+      "nomi_fonte": [
+        "LETTONIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-3BEAA79606D164DEED39",
+        "CAI-R-77BA1FEFBC8A44E93267",
+        "CAI-R-C8944F0BC684B0830D25"
+      ]
+    },
+    {
+      "country_id": "CAI-P-MA",
+      "country_code": "MA",
+      "nome_canonico": "Marocco",
+      "nomi_fonte": [
+        "MAROCCO"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-07F864B80DF5F51BB250"
+      ]
+    },
+    {
+      "country_id": "CAI-P-MD",
+      "country_code": "MD",
+      "nome_canonico": "Moldavia",
+      "nomi_fonte": [
+        "MOLDAVIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-057A7D8845DC7C5C0A58",
+        "CAI-R-381FB243FFDC6A6E3C6A",
+        "CAI-R-403111AC65520DB5546F",
+        "CAI-R-52FF170C1A394048C3CD",
+        "CAI-R-66A5A3E5F65B402DBFF8",
+        "CAI-R-72DC78F7F1B367EEFB2A",
+        "CAI-R-78F7E1FB98998B2E506D",
+        "CAI-R-9C480DB3A214A390C7B1",
+        "CAI-R-BCBA2A16939330CFE96A",
+        "CAI-R-C8EB99338F4C52AFB372",
+        "CAI-R-D7B7C21584972E7676C1"
+      ]
+    },
+    {
+      "country_id": "CAI-P-ME",
+      "country_code": "ME",
+      "nome_canonico": "Montenegro",
+      "nomi_fonte": [
+        "MONTENEGRO"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-D0B881E76283080DE50B"
+      ]
+    },
+    {
+      "country_id": "CAI-P-MG",
+      "country_code": "MG",
+      "nome_canonico": "Madagascar",
+      "nomi_fonte": [
+        "MADAGASCAR"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-10D866E47D337C83B012",
+        "CAI-R-57FDC4F8F9B5E0E74A8C",
+        "CAI-R-68F510931B0DF5755BEE",
+        "CAI-R-700B7D48231A4661E8A3",
+        "CAI-R-B39EFD11D25A6CA2F986",
+        "CAI-R-C649183BA9F12353C162"
+      ]
+    },
+    {
+      "country_id": "CAI-P-ML",
+      "country_code": "ML",
+      "nome_canonico": "Mali",
+      "nomi_fonte": [
+        "MALI"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-602736AD10A09A8FCD69",
+        "CAI-R-63C1F77882872AA4A5DF",
+        "CAI-R-8F1AA7B2766A4C43EC58"
+      ]
+    },
+    {
+      "country_id": "CAI-P-MN",
+      "country_code": "MN",
+      "nome_canonico": "Mongolia",
+      "nomi_fonte": [
+        "MONGOLIA"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-A2BD1E8EE6F9EB98DD52",
+        "CAI-R-D2236D9D88054DBA0FDA",
+        "CAI-R-E0F0DFFC8DC288064F30"
+      ]
+    },
+    {
+      "country_id": "CAI-P-MU",
+      "country_code": "MU",
+      "nome_canonico": "Mauritius",
+      "nomi_fonte": [
+        "MAURITIUS"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-10D66A03AD889B74B6AD"
+      ]
+    },
+    {
+      "country_id": "CAI-P-MW",
+      "country_code": "MW",
+      "nome_canonico": "Malawi",
+      "nomi_fonte": [
+        "MALAWI"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-D534D873890843C8C9B0"
+      ]
+    },
+    {
+      "country_id": "CAI-P-MX",
+      "country_code": "MX",
+      "nome_canonico": "Messico",
+      "nomi_fonte": [
+        "MESSICO"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-0585204322B49FC80CC9",
+        "CAI-R-60A4A5182DCB7EEE3653",
+        "CAI-R-87CCE411CB96CA8F92C3",
+        "CAI-R-9AF02124390BF16C45D8",
+        "CAI-R-A45BEB83C99AD369A19A",
+        "CAI-R-D7F9B696C65F68E08967",
+        "CAI-R-E897BD62F2AD9BB424E9"
+      ]
+    },
+    {
+      "country_id": "CAI-P-NA",
+      "country_code": "NA",
+      "nome_canonico": "Namibia",
+      "nomi_fonte": [
+        "NAMIBIA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-064BC92EF0B6F588E82E",
+        "CAI-R-B1E36170F9409EB0A249"
+      ]
+    },
+    {
+      "country_id": "CAI-P-NE",
+      "country_code": "NE",
+      "nome_canonico": "Niger",
+      "nomi_fonte": [
+        "NIGER"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-F206A65800D26D0E07A9"
+      ]
+    },
+    {
+      "country_id": "CAI-P-NG",
+      "country_code": "NG",
+      "nome_canonico": "Nigeria",
+      "nomi_fonte": [
+        "NIGERIA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-335FDF942DAD7D003967",
+        "CAI-R-526427D21392C44CBDAC",
+        "CAI-R-71358BD527C3D704C1A6",
+        "CAI-R-D585FBAEE424CA27CFFA",
+        "CAI-R-F2252FE48E58AED1D6E3"
+      ]
+    },
+    {
+      "country_id": "CAI-P-NI",
+      "country_code": "NI",
+      "nome_canonico": "Nicaragua",
+      "nomi_fonte": [
+        "NICARAGUA"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-47591263067EF41B5D6A",
+        "CAI-R-4C1DCA627ED1CCD3C462"
+      ]
+    },
+    {
+      "country_id": "CAI-P-NP",
+      "country_code": "NP",
+      "nome_canonico": "Nepal",
+      "nomi_fonte": [
+        "NEPAL"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-08001214D3FD7F4CE169",
+        "CAI-R-2552690364AFFACAB4AF",
+        "CAI-R-36C6DE42B331F4B7FFAB",
+        "CAI-R-4976BA1A005FC3517464",
+        "CAI-R-4E9A77EE9853F1163DCA",
+        "CAI-R-594E688549DE9BAAC6B7",
+        "CAI-R-7397E9F2D053C27C4F5E",
+        "CAI-R-8ACD00C4704AE0709ADD",
+        "CAI-R-9A85C9431EFB2FB8A356",
+        "CAI-R-A7F705E5FC18F6D28C8B",
+        "CAI-R-CFC2CC212EA21AAE0FB3"
+      ]
+    },
+    {
+      "country_id": "CAI-P-PA",
+      "country_code": "PA",
+      "nome_canonico": "Panama",
+      "nomi_fonte": [
+        "PANAMA"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-05BF6045E25DC638905A",
+        "CAI-R-610F7A411D9F49B84023",
+        "CAI-R-721B333A2881947456CE"
+      ]
+    },
+    {
+      "country_id": "CAI-P-PE",
+      "country_code": "PE",
+      "nome_canonico": "Perù",
+      "nomi_fonte": [
+        "PERÙ"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-0D43BDAA696B9EAFC269",
+        "CAI-R-0DE1300B0E00F43ED76D",
+        "CAI-R-222452D20F90DD5541C7",
+        "CAI-R-2CEF6A6C99C0E0100055",
+        "CAI-R-5EA8A997F96C5FC212F2",
+        "CAI-R-7F3C9B460D908E1DC01A",
+        "CAI-R-A0E14DBF74B651917696",
+        "CAI-R-CCA93B0C87E198BDC810",
+        "CAI-R-DAD0056AE0ABB3126931",
+        "CAI-R-DBE3E4719350D365AAB5",
+        "CAI-R-E8FD66B298CA0A297C74"
+      ]
+    },
+    {
+      "country_id": "CAI-P-PH",
+      "country_code": "PH",
+      "nome_canonico": "Filippine",
+      "nomi_fonte": [
+        "FILIPPINE"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-2A354FA810FF26BBC279",
+        "CAI-R-8F29FF842823479E4E50",
+        "CAI-R-979CF73B539DBF01F02D",
+        "CAI-R-BDEE9E74D26E93A8ABC0",
+        "CAI-R-C3092D63160582DFA759"
+      ]
+    },
+    {
+      "country_id": "CAI-P-PK",
+      "country_code": "PK",
+      "nome_canonico": "Pakistan",
+      "nomi_fonte": [
+        "PAKISTAN"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-2E029255A583A081FEB2"
+      ]
+    },
+    {
+      "country_id": "CAI-P-PL",
+      "country_code": "PL",
+      "nome_canonico": "Polonia",
+      "nomi_fonte": [
+        "POLONIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-20C6EBD2D97F0C1D19DC",
+        "CAI-R-267232320E26801AF0AB",
+        "CAI-R-32CC67E7E20807F41DB7",
+        "CAI-R-5A75A8030E9103589A9D",
+        "CAI-R-5AA1633B8453B96E871E",
+        "CAI-R-76DE2307F3AFFF52395F",
+        "CAI-R-7B0C398AD15B569AC0C9",
+        "CAI-R-8902C5D21E2056D61B25",
+        "CAI-R-BE06D6FFA8FCD028BCA4"
+      ]
+    },
+    {
+      "country_id": "CAI-P-PT",
+      "country_code": "PT",
+      "nome_canonico": "Portogallo",
+      "nomi_fonte": [
+        "PORTOGALLO"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-0619806D32F171F77BDF",
+        "CAI-R-18A46B4D9064F75F18BC",
+        "CAI-R-6C14561BEC5E5536468A",
+        "CAI-R-982BD0442D30D9E00F1B"
+      ]
+    },
+    {
+      "country_id": "CAI-P-PY",
+      "country_code": "PY",
+      "nome_canonico": "Paraguay",
+      "nomi_fonte": [
+        "PARAGUAY"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-213F9FF5A64E58F64191",
+        "CAI-R-67E399DFC0E98DF58A68"
+      ]
+    },
+    {
+      "country_id": "CAI-P-RO",
+      "country_code": "RO",
+      "nome_canonico": "Romania",
+      "nomi_fonte": [
+        "ROMANIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-0458AE2AD8590CB9D685",
+        "CAI-R-14DD8BBDF6C193C6E307",
+        "CAI-R-796DB85FC27BD72E6431",
+        "CAI-R-8056BBC53D597A73E241",
+        "CAI-R-98F470F84F2A4E73E6F2",
+        "CAI-R-AFDD7CB3933A3CEF72B8",
+        "CAI-R-C3FDEBF852384F9A6A60",
+        "CAI-R-E49C5903ACD4128D165F",
+        "CAI-R-E5A36D1553DA428F5B77",
+        "CAI-R-EB2158255516E4D84158",
+        "CAI-R-F9A36A67E88B33835A38"
+      ]
+    },
+    {
+      "country_id": "CAI-P-RS",
+      "country_code": "RS",
+      "nome_canonico": "Serbia",
+      "nomi_fonte": [
+        "SERBIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-812190C96150F9E3D19A",
+        "CAI-R-B6B270C54114BBA4F1A0"
+      ]
+    },
+    {
+      "country_id": "CAI-P-RU",
+      "country_code": "RU",
+      "nome_canonico": "Russia",
+      "nomi_fonte": [
+        "FEDERAZIONE RUSSA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-0C603AC427814247BD7F",
+        "CAI-R-22D6B0F6F1AA6817C6DC",
+        "CAI-R-341AB0692389C46029B4",
+        "CAI-R-3A16043CCF44989802DB",
+        "CAI-R-5A91C93304D9EF9DEC9E",
+        "CAI-R-5F14B09DC7D5613DDDAF",
+        "CAI-R-7770291D05CA918F3DCC",
+        "CAI-R-8C1C558A20A118645CF5",
+        "CAI-R-B6D9771C95CB8FC4258E",
+        "CAI-R-CD33DF088DBE0823F393",
+        "CAI-R-E1862ECD547A3940C384",
+        "CAI-R-E80501710BED570C65D9",
+        "CAI-R-F53794890B2EE9816C97"
+      ]
+    },
+    {
+      "country_id": "CAI-P-SK",
+      "country_code": "SK",
+      "nome_canonico": "Slovacchia",
+      "nomi_fonte": [
+        "SLOVACCHIA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-108136A20396D320FA4C",
+        "CAI-R-7131B155B8387DE887E7"
+      ]
+    },
+    {
+      "country_id": "CAI-P-SL",
+      "country_code": "SL",
+      "nome_canonico": "Sierra Leone",
+      "nomi_fonte": [
+        "SIERRA LEONE"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-557073DD05531CEB67F5",
+        "CAI-R-79D7E92EDA1D870DFD8D",
+        "CAI-R-BCCDDF749331844A77A3"
+      ]
+    },
+    {
+      "country_id": "CAI-P-SN",
+      "country_code": "SN",
+      "nome_canonico": "Senegal",
+      "nomi_fonte": [
+        "SENEGAL"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-26AE059DE571968C9598",
+        "CAI-R-409A5041AA38DE7623BE",
+        "CAI-R-74B2F1BA5B2710D8908F",
+        "CAI-R-89FB09F4E956C0CBB0E3",
+        "CAI-R-9F53EEDBC6D278354F6C"
+      ]
+    },
+    {
+      "country_id": "CAI-P-SV",
+      "country_code": "SV",
+      "nome_canonico": "El Salvador",
+      "nomi_fonte": [
+        "EL SALVADOR"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-63631BFD3D2722A623B8",
+        "CAI-R-83E75E58408D0D8DE36E",
+        "CAI-R-EA47D9F9FB29D31217F8"
+      ]
+    },
+    {
+      "country_id": "CAI-P-TD",
+      "country_code": "TD",
+      "nome_canonico": "Ciad",
+      "nomi_fonte": [
+        "CIAD"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-524E48EAA92DC220F043"
+      ]
+    },
+    {
+      "country_id": "CAI-P-TG",
+      "country_code": "TG",
+      "nome_canonico": "Togo",
+      "nomi_fonte": [
+        "TOGO"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-178C53444C823F498462",
+        "CAI-R-2266D9A24CE7F042643B",
+        "CAI-R-E6EAEE28995BB0552277",
+        "CAI-R-FA3DF5E0E73C014627C2"
+      ]
+    },
+    {
+      "country_id": "CAI-P-TH",
+      "country_code": "TH",
+      "nome_canonico": "Thailandia",
+      "nomi_fonte": [
+        "THAILANDIA"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-527557245D2AD09FEFA3",
+        "CAI-R-909E5423ACCD66E27976",
+        "CAI-R-FF1A82F87FF11A03D86D"
+      ]
+    },
+    {
+      "country_id": "CAI-P-TN",
+      "country_code": "TN",
+      "nome_canonico": "Tunisia",
+      "nomi_fonte": [
+        "TUNISIA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-DA30EDCB4370B6BA4609"
+      ]
+    },
+    {
+      "country_id": "CAI-P-TW",
+      "country_code": "TW",
+      "nome_canonico": "Taiwan",
+      "nomi_fonte": [
+        "TAIWAN"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-6D74B5C00F24EA838D1E"
+      ]
+    },
+    {
+      "country_id": "CAI-P-TZ",
+      "country_code": "TZ",
+      "nome_canonico": "Tanzania",
+      "nomi_fonte": [
+        "TANZANIA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-2B6C273524CA3676A565",
+        "CAI-R-4739BA75B1F130615A42"
+      ]
+    },
+    {
+      "country_id": "CAI-P-UA",
+      "country_code": "UA",
+      "nome_canonico": "Ucraina",
+      "nomi_fonte": [
+        "UCRAINA"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-1DB170990439A704CE12",
+        "CAI-R-30C14DA5B0727F96197A",
+        "CAI-R-3105CAD8DA20C2CDB576",
+        "CAI-R-488E0E9212158E30B17E",
+        "CAI-R-995D0DF7B0C16AD19B37",
+        "CAI-R-ADCDB9CA24F04A831F29",
+        "CAI-R-B5B48452C135AB5050DF",
+        "CAI-R-CAE89FFC223EC4421955",
+        "CAI-R-CB7D86E8BF2735F29992",
+        "CAI-R-CBB204BF79B6BD94406A",
+        "CAI-R-D3E5244DE838DA5E34DC",
+        "CAI-R-DE1F403AA3FED30EB978",
+        "CAI-R-E8C7441469CCA7D5A687",
+        "CAI-R-E90D12846AD6F2CA41B7"
+      ]
+    },
+    {
+      "country_id": "CAI-P-UG",
+      "country_code": "UG",
+      "nome_canonico": "Uganda",
+      "nomi_fonte": [
+        "UGANDA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-A2A60FDFF5B06D88C9DD"
+      ]
+    },
+    {
+      "country_id": "CAI-P-US",
+      "country_code": "US",
+      "nome_canonico": "Stati Uniti",
+      "nomi_fonte": [
+        "STATI UNITI D'AMERICA"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-13CF3AF872269C8B3412"
+      ]
+    },
+    {
+      "country_id": "CAI-P-UY",
+      "country_code": "UY",
+      "nome_canonico": "Uruguay",
+      "nomi_fonte": [
+        "URUGUAY"
+      ],
+      "continenti": [
+        "AMERICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-B9D9C8237CEC7CF71809",
+        "CAI-R-D89453FFAB078E98AB8C"
+      ]
+    },
+    {
+      "country_id": "CAI-P-UZ",
+      "country_code": "UZ",
+      "nome_canonico": "Uzbekistan",
+      "nomi_fonte": [
+        "UZBEKISTAN"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5"
+      ],
+      "relation_ids": [
+        "CAI-R-F8168D4EB9FD944BE001"
+      ]
+    },
+    {
+      "country_id": "CAI-P-VN",
+      "country_code": "VN",
+      "nome_canonico": "Vietnam",
+      "nomi_fonte": [
+        "VIETNAM"
+      ],
+      "continenti": [
+        "ASIA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-0501B7732D40DA131704",
+        "CAI-R-0F471B442F7B133B9C36",
+        "CAI-R-239551FDBD56A6E7764B",
+        "CAI-R-37B2CFBD8E95347916E9",
+        "CAI-R-44F2E2B18148CF575E9B",
+        "CAI-R-580294F34A5C75A582B0",
+        "CAI-R-B575EDEAE195FC306AD3"
+      ]
+    },
+    {
+      "country_id": "CAI-P-XK",
+      "country_code": "XK",
+      "nome_canonico": "Kosovo",
+      "nomi_fonte": [
+        "KOSOVO"
+      ],
+      "continenti": [
+        "EUROPA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-19E1C4110F97FFE44FD2",
+        "CAI-R-BC1DF58829307809B99A"
+      ]
+    },
+    {
+      "country_id": "CAI-P-ZM",
+      "country_code": "ZM",
+      "nome_canonico": "Zambia",
+      "nomi_fonte": [
+        "ZAMBIA"
+      ],
+      "continenti": [
+        "AFRICA"
+      ],
+      "source_ids": [
+        "CAI-S-CBB43B13028B529561D5",
+        "CAI-S-EC0EB8B3EC445B51B445"
+      ],
+      "relation_ids": [
+        "CAI-R-416A4CA6745ACEC0CCFF",
+        "CAI-R-B664D5F5F734B65F49C5"
+      ]
+    }
+  ]
+}
