@@ -1,0 +1,53 @@
+name: Aggiorna dati CAI
+
+on:
+  schedule:
+    - cron: "0 4 * * 1"        # ogni lunedì alle 04:00 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Prova: mostra cosa cambierebbe, senza scrivere nel foglio"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write              # serve solo a salvare data/last_run.json
+
+concurrency:
+  group: aggiorna-cai
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installa le dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Aggiorna il foglio dalla CAI
+        env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m monitor.run --dry-run
+          else
+            python -m monitor.run
+          fi
+
+      - name: Salva l'esito (tiene anche attivo il repository)
+        if: always() && inputs.dry_run != true
+        run: |
+          git config user.name  "adozioni-monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/last_run.json
+          git commit -m "Esito aggiornamento CAI $(date -u +%F) [skip ci]" || echo "niente da salvare"
+          git push || echo "push non riuscito"
