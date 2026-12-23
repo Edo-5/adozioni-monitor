@@ -11,6 +11,8 @@ Principi (pensati per non fare danni):
 from __future__ import annotations
 
 import datetime as dt
+import re
+import unicodedata
 from dataclasses import dataclass, field
 
 from .backends import to_serial
@@ -121,16 +123,17 @@ class Report:
     nuove: dict = field(default_factory=lambda: {"ENTI": 0, "PAESI": 0, "ENTE_PAESE": 0, "STATISTICHE": 0, "FONTI": 0})
     modificate: dict = field(default_factory=lambda: {"ENTI": 0, "PAESI": 0, "ENTE_PAESE": 0, "STATISTICHE": 0, "FONTI": 0})
     sparite: dict = field(default_factory=lambda: {"ENTI": 0, "PAESI": 0, "ENTE_PAESE": 0, "STATISTICHE": 0})
+    rinominati: int = 0
     celle: int = 0
     log: list = field(default_factory=list)
     da_verificare: int = 0
     aborted: str = ""
 
     def totale_modifiche(self):
-        return sum(self.nuove.values()) + sum(self.modificate.values()) + sum(self.sparite.values())
+        return sum(self.nuove.values()) + sum(self.modificate.values()) + sum(self.sparite.values()) + self.rinominati
 
     def as_dict(self):
-        return dict(nuove=self.nuove, modificate=self.modificate, sparite=self.sparite,
+        return dict(nuove=self.nuove, modificate=self.modificate, sparite=self.sparite, rinominati=self.rinominati,
                     celle_scritte=self.celle, righe_da_verificare=self.da_verificare,
                     righe_log=len(self.log), abort=self.aborted)
 
@@ -148,6 +151,51 @@ def _compact_log(entries, now, soglia=10):
                             f"{n[e[4]]} nuove righe aggiunte."))
             continue
         out.append(e)
+    return out
+
+
+_STOP = {"associazione", "onlus", "odv", "ets", "aps", "ente", "ong", "ngo", "fondazione", "di", "della", "del",
+         "dei", "delle", "e", "il", "la", "le", "lo", "per", "a", "ai", "in", "con", "sostegno"}
+
+
+def _name_tokens(name: str) -> frozenset:
+    s = unicodedata.normalize("NFKD", (name or "").lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return frozenset(w for w in re.findall(r"[a-z0-9]+", s) if w not in _STOP)
+
+
+def _detect_renames(missing: dict, new: dict, old_countries: dict, new_countries: dict) -> dict:
+    """Riconosce gli enti rinominati (tipico: cambio di forma giuridica Onlus -> ETS/APS/ODV).
+
+    L'ID CAI deriva dal nome, quindi un ente rinominato apparirebbe come "uno sparito + uno nuovo".
+    Si considera lo stesso ente solo se: nome quasi identico (parole significative) E
+    almeno meta' dei Paesi in comune E la corrispondenza e' univoca nei due sensi.
+    `missing`/`new` = {id_cai: nome}; i due dizionari *_countries = {id_cai: set(id Paese CAI)}.
+    """
+    cand = {}
+    for o, oname in missing.items():
+        to = _name_tokens(oname)
+        for n, nname in new.items():
+            tn = _name_tokens(nname)
+            if not to or not tn:
+                continue
+            sim = len(to & tn) / len(to | tn)
+            if sim < 0.75:
+                continue
+            a, b = old_countries.get(o, set()), new_countries.get(n, set())
+            if a and b:
+                if len(a & b) / min(len(a), len(b)) < 0.5:
+                    continue
+            elif sim < 1.0:
+                continue
+            cand.setdefault(o, []).append(n)
+    out = {}
+    for o, ns in cand.items():
+        if len(ns) != 1:
+            continue
+        n = ns[0]
+        if sum(1 for x in cand.values() if n in x) == 1:
+            out[o] = n
     return out
 
 
@@ -193,6 +241,31 @@ def sync(artifacts: dict, backend, now: dt.datetime, dry_run: bool = False) -> R
     # ---------- 1. ENTI
     by_cai = {enti.get(r, "id_cai"): r for r in enti.data_rows("id_cai")}
     ente_id = {c: enti.get(r, "id") for c, r in by_cai.items()}
+    # enti rinominati nell'Albo: stesso ente, nuovo ID CAI -> si aggiorna la riga esistente
+    pid_cai = {paesi.get(r, "id"): paesi.get(r, "id_cai") for r in paesi.data_rows("id")}
+    eid_cai = {v: k for k, v in ente_id.items()}
+    old_countries = {}
+    for r in ep.data_rows("e"):
+        c = eid_cai.get(ep.get(r, "e"))
+        if c:
+            old_countries.setdefault(c, set()).add(pid_cai.get(ep.get(r, "p")))
+    new_countries = {}
+    for (e, p) in D["ente_paese"]:
+        new_countries.setdefault(e, set()).add(p)
+    missing = {c: enti.get(r, "nome") for c, r in by_cai.items()
+               if c not in D["enti"] and enti.get(r, "stato_albo") != "CANCELLATO"}
+    newly = {c: d["nome"] for c, d in D["enti"].items() if c not in by_cai}
+    for old, newc in _detect_renames(missing, newly, old_countries, new_countries).items():
+        row = by_cai.pop(old)
+        by_cai[newc] = row
+        ente_id[newc] = ente_id.pop(old)
+        old_name = enti.get(row, "nome")
+        enti.set(row, "id_cai", newc)
+        enti.set(row, "note", _append_note(enti.get(row, "note"),
+                                           f"Rinominato nell'Albo CAI il {today} (prima: {old_name})."))
+        rep.rinominati += 1
+        log("ENTI", ente_id[newc], "", "(ridenominato)", old_name, D["enti"][newc]["nome"],
+            "Stesso ente con nome diverso nell'Albo (es. cambio di forma giuridica)")
     OWNED = ("nome", "sito", "sede_legale", "aree", "email", "tel", "fonte_cai")
     for cid, d in D["enti"].items():
         row = by_cai.get(cid)
