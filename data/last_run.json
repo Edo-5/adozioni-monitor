@@ -1,1 +1,29 @@
-{"esito":"mai eseguito"}
+{
+  "esito": "OK",
+  "dry_run": false,
+  "quando_utc": "2026-12-23T01:02:00",
+  "nuove": {
+    "ENTI": 2,
+    "PAESI": 0,
+    "ENTE_PAESE": 5,
+    "STATISTICHE": 3,
+    "FONTI": 0
+  },
+  "modificate": {
+    "ENTI": 4,
+    "PAESI": 0,
+    "ENTE_PAESE": 1,
+    "STATISTICHE": 0,
+    "FONTI": 2
+  },
+  "sparite": {
+    "ENTI": 2,
+    "PAESI": 0,
+    "ENTE_PAESE": 5,
+    "STATISTICHE": 3
+  },
+  "celle_scritte": 1107,
+  "righe_da_verificare": 20,
+  "righe_log": 27,
+  "abort": ""
+}
