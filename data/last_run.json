@@ -1,29 +1,30 @@
 {
   "esito": "OK",
   "dry_run": false,
-  "quando_utc": "2026-12-23T01:02:00",
+  "quando_utc": "2026-12-23T10:23:00",
   "nuove": {
-    "ENTI": 2,
+    "ENTI": 0,
     "PAESI": 0,
-    "ENTE_PAESE": 5,
-    "STATISTICHE": 3,
+    "ENTE_PAESE": 0,
+    "STATISTICHE": 0,
     "FONTI": 0
   },
   "modificate": {
-    "ENTI": 4,
+    "ENTI": 0,
     "PAESI": 0,
-    "ENTE_PAESE": 1,
+    "ENTE_PAESE": 0,
     "STATISTICHE": 0,
-    "FONTI": 2
+    "FONTI": 0
   },
   "sparite": {
-    "ENTI": 2,
+    "ENTI": 0,
     "PAESI": 0,
-    "ENTE_PAESE": 5,
-    "STATISTICHE": 3
+    "ENTE_PAESE": 0,
+    "STATISTICHE": 0
   },
-  "celle_scritte": 1107,
-  "righe_da_verificare": 20,
-  "righe_log": 27,
+  "rinominati": 0,
+  "celle_scritte": 0,
+  "righe_da_verificare": 14,
+  "righe_log": 0,
   "abort": ""
 }
