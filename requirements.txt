@@ -1,6 +1,6 @@
-beautifulsoup4>=4.12
-pymupdf>=1.24
-babel>=2.14
-gspread>=6.0
-google-auth>=2.30
-openpyxl>=3.1
+beautifulsoup4==4.15.0
+pymupdf==1.26.4
+babel==2.18.0
+gspread==6.2.1
+google-auth==2.63.7
+openpyxl==3.1.5
