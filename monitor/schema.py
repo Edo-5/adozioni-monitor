@@ -78,13 +78,13 @@ SHEETS["PAESI"] = dict(maxrow=200, color=NAVY, cols=[
  C("paese","Paese",24,d="Nome del Paese come da scheda CAI.",ex="Paese Esempio"),
  C("cont","Continente",12,dv="Continente",ex="EUROPA"),
  C("aja","Convenzione Aja",11,dv="SI/NO/ND",d="Il Paese ha ratificato la Convenzione dell'Aja 1993?",ex="SI"),
- C("stato_cai","Stato CAI",30,d="Testo CAI sullo stato del Paese (ratifica, aggiornamenti).",ex="Aggiornata al 10/12/2025"),
- C("req","Requisiti della coppia",38,d="Requisiti espliciti per la coppia. Non inferire.",ex="Coppie sposate da almeno 3 anni."),
+ C("stato_cai","Stato CAI (Convenzione dell'Aja)",34,d="Testo della scheda CAI sulla ratifica della Convenzione dell'Aja, riportato com'è.",ex="Aggiornata al 10/12/2025"),
+ C("req","Requisiti della coppia (testo CAI)",38,d="Sezione 'Requisiti degli aspiranti genitori adottivi' della scheda CAI, riportata com'è.",ex="Coppie sposate da almeno 3 anni."),
  C("eta","Età adottanti",26,d="Età minima/massima degli adottanti, come scritto dalla fonte.",ex="Tra 25 e 50 anni."),
  C("matr","Matrimonio",22,ex="Richiesto; minimo 3 anni."),
  C("single","Single",14,dv="Single",d="Adozione per persone singole.",ex="NO"),
  C("figli","Figli presenti",24,d="Figli biologici/adottivi: ostacolo o no.",ex="Non costituiscono ostacolo."),
- C("eta_min","Età dei minori",24,ex="Da 3 a 10 anni."),
+ C("eta_min","Requisiti dei minori (testo CAI)",30,d="Sezione 'Requisiti dei minori adottandi' della scheda CAI, riportata com'è.",ex="Da 3 a 10 anni."),
  C("fratrie","Fratrie",20,ex="Fratrie fino a 3."),
  C("sn","Special needs",24,ex="Minori con bisogni speciali: sì, con idoneità."),
  C("viaggi","Viaggi e permanenza",30,ex="Due viaggi, in totale circa 30 giorni."),
@@ -95,6 +95,11 @@ SHEETS["PAESI"] = dict(maxrow=200, color=NAVY, cols=[
  C("ultimo","Ultimo controllo",13,nf=DATE,ex=D(2026,12,20)),
  C("stato","Stato dato",19,dv="Stato dato",ex="UFFICIALE CAI"),
  C("id_cai","ID CAI (tecnico)",18,d="Identificativo dell'estrazione CAI. Non modificare."),
+ C("procedura","Procedura e passaggi (testo CAI)",40,d="Sezione 'Passaggi della procedura' della scheda CAI, riportata com'è."),
+ C("post_ad","Post-adozione (testo CAI)",40,d="Sezione 'Post-adozione' della scheda CAI, riportata com'è."),
+ C("autorita","Autorità Centrale (testo CAI)",34,d="Sezione 'Autorità Centrale' della scheda CAI."),
+ C("altro","Altre sezioni della scheda CAI",40,d="Sezioni della scheda CAI non classificate sopra (es. viaggi, costi), con il loro titolo."),
+ C("pdf","Scheda Paese in PDF (URL)",34,d="Collegamento al PDF della scheda CAI."),
 ])
 SHEETS["ENTE_PAESE"] = dict(maxrow=800, color=NAVY, cols=[
  C("e","ID ente",11,dv="@ENTI.id",d="Chiave: ente.",ex="ENT-000"),
@@ -157,8 +162,8 @@ SHEETS["STATISTICHE"] = dict(maxrow=800, color=NAVY, cols=[
  C("a_corr","Adozioni (periodo in corso)",12,nf="0",d="Adozioni del periodo più recente del PDF CAI. L'intestazione indica le date ed è aggiornata dallo script."),
  C("a_ult","Adozioni (ultimo anno completo)",12,nf="0",d="Adozioni dell'ultimo anno solare completo. L'intestazione indica l'anno."),
  C("a_prec","Adozioni (anno completo precedente)",12,nf="0",d="Adozioni dell'anno solare completo precedente. L'intestazione indica l'anno."),
- C("eta","Età media minore (anni)",11,nf=NUM,d="Non presente nei PDF di statistica CAI: da acquisire da altra fonte."),
- C("attesa","Attesa media (mesi)",11,nf=NUM,d="Non presente nei PDF di statistica CAI: da acquisire da altra fonte. Una sola riga per coppia."),
+ C("eta","Età media minore (anni)",11,nf=NUM,d="Dalla scheda statistica del Paese CAI (procedure concluse nell'anno indicato in intestazione). Vuoto = la CAI non ha il dato."),
+ C("attesa","Attesa media (mesi)",11,nf=NUM,d="Dalla scheda statistica del Paese CAI (procedure concluse nell'anno indicato in intestazione). Vuoto = la CAI non ha il dato."),
  C("fonte","Fonte CAI (URL)",40),
  C("ultimo","Ultimo controllo",13,nf=DATE),
  C("stato","Stato dato",19,dv="Stato dato"),
@@ -219,9 +224,9 @@ SHEETS["CONFRONTO"] = dict(maxrow=800, color=GREEN, cols=[
  C("ente","Ente",34,"f"), C("paese","Paese",22,"f"), C("cont","Continente",12,"f"),
  C("rapp","Rapporto con l'ente",18,"f"), C("oper","Operatività",20,"f"), C("nuovi","Accetta nuovi mandati",12,"f"),
  C("aja","Convenzione Aja",11,"f"), C("single","Single",14,"f"),
- C("req","Requisiti della coppia",36,"f"), C("eta","Età adottanti",26,"f"), C("eta_min","Età dei minori",24,"f"),
+ C("req","Requisiti della coppia (CAI)",40,"f"), C("eta","Età adottanti",26,"f"), C("eta_min","Requisiti dei minori (CAI)",36,"f"),
  C("req_ente","Requisiti aggiuntivi dell'ente",30,"f"), C("tempi","Tempi dichiarati dall'ente",24,"f"),
- C("attesa","Attesa media CAI (mesi)",11,"f",nf=NUM), C("pend","Procedure pendenti (CAI)",11,"f",nf="0"), C("a_ult","Adozioni ultimo anno completo (CAI)",12,"f",nf="0"),
+ C("attesa","Attesa media CAI (mesi)",11,"f",nf=NUM), C("eta_med","Età media minore CAI (anni)",11,"f",nf=NUM), C("pend","Procedure pendenti (CAI)",11,"f",nf="0"), C("a_ult","Adozioni ultimo anno completo (CAI)",12,"f",nf="0"),
  C("c_it","Costi Italia min (EUR)",12,"f",nf=EUR), C("c_pa","Costi Paese min (EUR)",12,"f",nf=EUR),
  C("t_min","Totale stimato min (EUR)",13,"f",nf=EUR), C("t_max","Totale stimato max (EUR)",13,"f",nf=EUR),
  C("nq","Voci non quantificate",11,"f",nf="0"), C("npost","Post-adozione: n. relazioni",11,"f",nf="0"),
@@ -266,13 +271,15 @@ def formulas(sheet, r):
         out["cont"] = txt(pa("cont"))
         out["rapp"] = txt(f'{ep("rapp")}&""'); out["oper"] = txt(f'{ep("oper")}&""'); out["nuovi"] = txt(f'{ep("nuovi")}&""')
         out["aja"] = txt(pa("aja")); out["single"] = txt(pa("single"))
-        out["req"] = txt(pa("req")); out["eta"] = txt(pa("eta")); out["eta_min"] = txt(pa("eta_min"))
+        def tr(x, n=350):
+            return f'IF(LEN({x})>{n},LEFT({x},{n})&"… (testo completo nel foglio PAESI)",{x})'
+        out["req"] = txt(tr(pa("req"))); out["eta"] = txt(pa("eta")); out["eta_min"] = txt(tr(pa("eta_min")))
         out["req_ente"] = txt(f'{ep("req_ente")}&""'); out["tempi"] = txt(f'{ep("tempi")}&""')
         sE, sP = rng("STATISTICHE","e"), rng("STATISTICHE","p")
         def st(k):
             return (f'=IF({E}="","",IF(COUNTIFS({sE},{E},{sP},{P},{rng("STATISTICHE",k)},"<>")=0,"",'
                     f'SUMIFS({rng("STATISTICHE",k)},{sE},{E},{sP},{P})))')
-        out["attesa"] = st("attesa"); out["pend"] = st("pend"); out["a_ult"] = st("a_ult")
+        out["attesa"] = st("attesa"); out["eta_med"] = st("eta"); out["pend"] = st("pend"); out["a_ult"] = st("a_ult")
         cE, cP, cA = rng("COSTI","e"), rng("COSTI","p"), rng("COSTI","amb")
         cI, cV = rng("COSTI","incl"), rng("COSTI","val")
         def cost(amb, col):
@@ -313,6 +320,7 @@ STATO_LABELS = [
     "Periodo delle statistiche CAI",
     "Righe DA VERIFICARE (CAI)",
     "Modifiche rilevate nell'ultimo aggiornamento",
+    "Ultimo aggiornamento schede Paese CAI (UTC)",
 ]
 
 def col_index(sheet, key):

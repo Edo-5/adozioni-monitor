@@ -48,6 +48,7 @@ def main(argv=None) -> int:
     ap.add_argument("--xlsx", help="usa un file Excel invece di Google Sheets")
     ap.add_argument("--artifacts-dir", help="usa JSON già salvati invece di leggere la CAI")
     ap.add_argument("--report", default="data/last_run.json")
+    ap.add_argument("--senza-schede", action="store_true", help="salta il livello 2 (schede Paese CAI)")
     ap.add_argument("--now", help="solo per prove offline: data/ora UTC da usare (AAAA-MM-GG HH:MM)")
     a = ap.parse_args(argv)
 
@@ -64,10 +65,17 @@ def main(argv=None) -> int:
             info = json.loads(os.environ["GOOGLE_SERVICE_ACCOUNT_JSON"])
             backend = GoogleSheetsBackend.from_service_account(os.environ["SHEET_ID"], info)
         rep = sync(artifacts, backend, now, dry_run=a.dry_run)
+        code, schede = 0, None
+        if not a.artifacts_dir and not a.senza_schede:      # livello 2: schede Paese (solo con lettura live)
+            try:
+                from .sync_schede import run_schede
+                schede = dict(esito="OK", **run_schede(backend, now, dry_run=a.dry_run))
+            except Exception as exc:                        # non deve annullare il livello 1, gia' scritto
+                schede = dict(esito="ERRORE", motivo=f"{type(exc).__name__}: {exc}")
+                code = 3
         if a.xlsx and not a.dry_run:
             backend.save()
-        out = dict(esito="OK", dry_run=a.dry_run, quando_utc=now.isoformat(), **rep.as_dict())
-        code = 0
+        out = dict(esito="OK", dry_run=a.dry_run, quando_utc=now.isoformat(), **rep.as_dict(), schede=schede)
     except SyncAbort as exc:
         out = dict(esito="ABORT", quando_utc=now.isoformat(), motivo=str(exc))
         code = 2
