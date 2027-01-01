@@ -24,7 +24,7 @@ SOGLIA_ERRORI = 0.30
 FRASE_DA_ACQUISIRE = "Scheda Paese CAI da acquisire (requisiti, età, minori)."
 CAMPI_TESTO = (("aja", "aja"), ("stato_cai", "stato_cai"), ("req", "req"), ("minori", "eta_min"),
                ("procedura", "procedura"), ("post_ad", "post_ad"), ("autorita", "autorita"),
-               ("altro", "altro"), ("pdf", "pdf"))
+               ("sn", "sn"), ("altro", "altro"), ("pdf", "pdf"))
 
 
 class SchedeAbort(SyncAbort):
@@ -177,6 +177,8 @@ def sync_schede(data: dict, backend, now: dt.datetime, dry_run: bool = False) ->
             fonti.set(frow, "ultimo", today); fonti.set(frow, "att", "SI"); fonti.set(frow, "stato", "OK")
         rep["paesi_aggiornati"] += cambiato
 
+    paesi.set_header("sn", "Minori con bisogni speciali (testo CAI)")
+
     # ---- STATISTICHE: età media e attesa media per ente x Paese
     nome_to_ente = {norm_ente(enti.get(r, "nome")): enti.get(r, "id") for r in enti.data_rows("id")}
     st_by = {(st.get(r, "e"), st.get(r, "p")): r for r in st.data_rows("e")}
@@ -193,6 +195,8 @@ def sync_schede(data: dict, backend, now: dt.datetime, dry_run: bool = False) ->
             anni_eta[e["eta_anno"]] += 1
             anni_att[e["attesa_anno"]] += 1
             row = st_by.get((e_id, p_id))
+            if row is None and e["eta"] is None and e["attesa"] is None:
+                continue          # niente da scrivere: non si creano righe vuote
             if row is None:
                 row = st.free_row("e")
                 st.set(row, "e", e_id); st.set(row, "p", p_id)

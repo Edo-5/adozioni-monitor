@@ -16,7 +16,7 @@ import re
 import time
 import unicodedata
 from dataclasses import dataclass
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
@@ -141,17 +141,20 @@ def parse_lista(html: str, slug: str) -> list[dict]:
 # ------------------------------------------------------------------ scheda informativa
 _MAP = [
     ("req", ("requisiti degli aspiranti genitori adottivi", "requisiti degli aspiranti genitori",
-             "requisiti dei genitori adottivi")),
+             "requisiti dei genitori adottivi", "requisiti delle coppie adottanti")),
     ("minori", ("requisiti dei minori adottandi", "requisiti dei minori", "requisiti del minore")),
     ("procedura", ("passaggi della procedura",)),
     ("post_ad", ("post adozione", "postadozione", "post adozione e")),
-    ("autorita", ("autorita centrale",)),
+    ("autorita", ("autorita centrale", "autorita competente")),
+    ("sn", ("minori con bisogni speciali",)),
 ]
-_IGNORA = ("referenti per l adozione internazionale", "procedura adottiva", "compiti e funzioni",
-           "normativa di riferimento", "ricerca enti autorizzati", "ambasciata", "link ed allegati")
+_IGNORA = ("referenti", "procedura adottiva", "compiti e funzioni", "normativa di riferimento",
+           "ricerca enti autorizzati", "ambasciata", "consolato", "ufficio", "link ed allegati", "vedi box")
 
 
 def _campo(titolo_norm: str):
+    if titolo_norm.startswith("referenti") and "autorita" in titolo_norm:
+        return "autorita"
     for key, pref in _MAP:
         if any(titolo_norm == p or titolo_norm.startswith(p) for p in pref):
             return key
@@ -184,25 +187,36 @@ def parse_info(html: str) -> dict:
 
     sezioni, intro, cur = [], [], None
     for b in corpo:
-        if b.kind == "p" and b.bold and len(b.text) <= 160:
-            cur = dict(titolo=b.text.rstrip(": ").strip(), blocchi=[])
+        titolo = b.kind == "p" and b.bold and len(b.text) <= 160
+        if titolo:
+            tn = _norm(b.text)
+            noto = bool(_campo(tn)) or any(tn.startswith(x) for x in _IGNORA)
+            # nella sezione "Autorità" i nomi in grassetto (ente, ministero...) sono contenuto, non nuovi titoli
+            if cur is not None and cur["campo"] == "autorita" and not noto:
+                titolo = False
+        if titolo:
+            cur = dict(titolo=b.text.rstrip(": ").strip(), blocchi=[], campo=_campo(_norm(b.text)))
             sezioni.append(cur)
         elif cur is None:
             intro.append(b)
         else:
             cur["blocchi"].append(b)
 
-    campi = {k: "" for k in ("req", "minori", "procedura", "post_ad", "autorita")}
+    campi = {k: "" for k in ("req", "minori", "procedura", "post_ad", "autorita", "sn")}
     altro, non_mappate = [], []
     for s in sezioni:
         testo = _render(s["blocchi"])
         tn = _norm(s["titolo"])
-        k = _campo(tn)
+        k = s["campo"]
         if k:
             campi[k] = (campi[k] + "\n\n" + testo).strip() if campi[k] else testo
-        elif not any(tn.startswith(x) for x in _IGNORA) and testo:
-            altro.append(f"{s['titolo']}\n{testo}")
-            non_mappate.append(s["titolo"])
+        elif not any(tn.startswith(x) for x in _IGNORA):
+            if testo:
+                altro.append(f"{s['titolo']}\n{testo}")
+                non_mappate.append(s["titolo"])
+            elif len(s["titolo"]) > 40:       # avvisi in grassetto senza testo sotto (es. "adozioni non riprese")
+                altro.append(s["titolo"])
+                non_mappate.append(s["titolo"])
     intro_t = _render(intro)
     pdf = next((urljoin(BASE, a["href"]) for a in soup.find_all("a", href=True)
                 if "pdf" in _norm(a.get_text(" ")).split() and "scheda" in _norm(a.get_text(" "))), "")
@@ -213,11 +227,11 @@ def parse_info(html: str) -> dict:
         pdf=pdf, stats_url=stats_url, titoli=[s["titolo"] for s in sezioni], non_mappate=non_mappate,
         **campi,
     )
-    for k in ("stato_cai", "req", "minori", "procedura", "post_ad", "autorita", "altro"):
+    for k in ("stato_cai", "req", "minori", "procedura", "post_ad", "autorita", "sn", "altro"):
         if len(out[k]) > MAX_CELLA:
             out[k] = out[k][:MAX_CELLA] + "\n[testo troncato: vedi la scheda CAI]"
     out["hash"] = hashlib.sha256("\x1f".join(out[k] for k in (
-        "stato_cai", "req", "minori", "procedura", "post_ad", "autorita", "altro")).encode()).hexdigest()
+        "stato_cai", "req", "minori", "procedura", "post_ad", "autorita", "sn", "altro")).encode()).hexdigest()
     return out
 
 
@@ -294,6 +308,10 @@ _ALIAS = {
     "bosnia e erzegovina": "BA", "bosnia ed erzegovina": "BA",
     "repubblica di moldova moldavia": "MD", "moldova": "MD", "moldavia": "MD",
     "federazione russa": "RU", "repubblica di bielorussia": "BY",
+    "repubblica tunisina": "TN", "repubblica unita di tanzania": "TZ", "sud africa rsa": "ZA",
+    "stato plurinazionale della bolivia": "BO", "stati uniti messicani": "MX",
+    "repubblica bolivariana del venezuela": "VE", "repubblica federale democratica del nepal": "NP",
+    "regno hascemita di giordania": "JO",
 }
 _PREFISSI = re.compile(
     r"^(repubblica|regno|stato|federazione|unione)(\s+(democratica|popolare|socialista|islamica|federale))?"
@@ -326,6 +344,11 @@ def norm_ente(nome: str) -> str:
 
 
 # ------------------------------------------------------------------ download
+def url_sicuro(url: str) -> str:
+    """Codifica spazi e lettere accentate (es. '...&paese=COSTA D'AVORIO', 'PERÙ') senza ricodificare i %XX."""
+    return quote(url, safe=":/?&=%#+,'()@;$*!~")
+
+
 def fetch_html(url: str, pausa: float = 0.4, tentativi: int = 3):
     """Scarica una pagina CAI. Restituisce il testo HTML, oppure None se la pagina non esiste (404)."""
     from urllib.error import HTTPError
@@ -334,7 +357,7 @@ def fetch_html(url: str, pausa: float = 0.4, tentativi: int = 3):
     for i in range(tentativi):
         try:
             time.sleep(pausa)
-            status, data, _ = fetch_bytes(url)
+            status, data, _ = fetch_bytes(url_sicuro(url))
             return data.decode("utf-8", errors="replace")
         except HTTPError as exc:
             if exc.code == 404:

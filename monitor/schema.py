@@ -86,7 +86,7 @@ SHEETS["PAESI"] = dict(maxrow=200, color=NAVY, cols=[
  C("figli","Figli presenti",24,d="Figli biologici/adottivi: ostacolo o no.",ex="Non costituiscono ostacolo."),
  C("eta_min","Requisiti dei minori (testo CAI)",30,d="Sezione 'Requisiti dei minori adottandi' della scheda CAI, riportata com'è.",ex="Da 3 a 10 anni."),
  C("fratrie","Fratrie",20,ex="Fratrie fino a 3."),
- C("sn","Special needs",24,ex="Minori con bisogni speciali: sì, con idoneità."),
+ C("sn","Minori con bisogni speciali (testo CAI)",30,d="Sezione 'Minori con bisogni speciali' della scheda CAI, riportata com'è.",ex="Minori con bisogni speciali: sì, con idoneità."),
  C("viaggi","Viaggi e permanenza",30,ex="Due viaggi, in totale circa 30 giorni."),
  C("note","Note",30,ex="ESEMPIO - cancellare questa riga"),
  C("n_enti","Enti operativi",10,"f",d="Numero di enti con operatività = OPERATIVO su questo Paese (calcolato)."),
