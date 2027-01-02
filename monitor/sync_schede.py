@@ -17,11 +17,13 @@ from .backends import to_serial
 from .schede import (CONTINENTI, LISTA, STAT_INDEX, fetch_html, norm_ente, parse_info, parse_lista,
                      parse_stats, parse_stats_index, risolvi_paese)
 from .schema import STATO_SHEET
+from .schema import SHEETS
 from .sync import View, SyncAbort, _append_note, _compact_log, _next_id, MAX_LOG_LINES
 
 ORIGINE = "PARSER CAI"
 SOGLIA_ERRORI = 0.30
 FRASE_DA_ACQUISIRE = "Scheda Paese CAI da acquisire (requisiti, età, minori)."
+NOTA_RIGA_SOLO_SCHEDA = "Dati dalla scheda statistica del Paese CAI (coppia assente nel PDF statistico)."
 CAMPI_TESTO = (("aja", "aja"), ("stato_cai", "stato_cai"), ("req", "req"), ("minori", "eta_min"),
                ("procedura", "procedura"), ("post_ad", "post_ad"), ("autorita", "autorita"),
                ("sn", "sn"), ("altro", "altro"), ("pdf", "pdf"))
@@ -29,6 +31,18 @@ CAMPI_TESTO = (("aja", "aja"), ("stato_cai", "stato_cai"), ("req", "req"), ("min
 
 class SchedeAbort(SyncAbort):
     pass
+
+
+def _compatta_fonti(entries, now, soglia=10):
+    """Se molte schede risultano cambiate insieme (es. lettore aggiornato) le riassume in una riga."""
+    hash_ = [e for e in entries if e[4] == "FONTI" and e[5] == "hash"]
+    if len(hash_) <= soglia:
+        return entries
+    out = [e for e in entries if not (e[4] == "FONTI" and e[5] == "hash")]
+    out.append((now, "", "", "", "FONTI", "(schede Paese cambiate)", "", str(len(hash_)), ORIGINE, "",
+                f"{len(hash_)} schede Paese con testo diverso dal controllo precedente: "
+                "di solito un aggiornamento del lettore o una revisione generale del sito CAI."))
+    return out
 
 
 def _tronca(s, n=200):
@@ -121,7 +135,8 @@ def sync_schede(data: dict, backend, now: dt.datetime, dry_run: bool = False) ->
     info, stats, diag = data["info"], data["stats"], data["diag"]
     V = {n: View(n, backend.read(n)) for n in ("PAESI", "ENTI", "STATISTICHE", "FONTI", "MODIFICHE")}
     paesi, enti, st, fonti, mod = (V[n] for n in ("PAESI", "ENTI", "STATISTICHE", "FONTI", "MODIFICHE"))
-    log, rep = [], dict(paesi_aggiornati=0, testi_cambiati=0, stat_aggiornate=0, stat_nuove=0,
+    log, rep = [], dict(paesi_aggiornati=0, testi_cambiati=0, stat_aggiornate=0, stat_nuove=0, righe_vuote_rimosse=0,
+                        paesi_senza_scheda=[],
                         non_nel_foglio=[], enti_non_riconosciuti=[], fonti_nuove=0, fonti_cambiate=0)
 
     def registra(sheet, e_id, p_id, campo, old, new, nota=""):
@@ -176,6 +191,7 @@ def sync_schede(data: dict, backend, now: dt.datetime, dry_run: bool = False) ->
                 fonti.set(frow, "hash", d["hash"])
             fonti.set(frow, "ultimo", today); fonti.set(frow, "att", "SI"); fonti.set(frow, "stato", "OK")
         rep["paesi_aggiornati"] += cambiato
+    rep["paesi_senza_scheda"] = sorted(paesi.get(r, "paese") for c, r in p_by.items() if c not in info)
 
     paesi.set_header("sn", "Minori con bisogni speciali (testo CAI)")
 
@@ -213,13 +229,24 @@ def sync_schede(data: dict, backend, now: dt.datetime, dry_run: bool = False) ->
                     cambiato = True
                     registra("STATISTICHE", e_id, p_id, k, vecchio, v, "Scheda statistica del Paese CAI")
             rep["stat_aggiornate"] += cambiato
+    # righe create da una versione precedente senza alcun dato: si ripuliscono
+    chiavi = [c["k"] for c in SHEETS["STATISTICHE"]["cols"] if c["kind"] == "in"]
+    valori = ("pend", "a_corr", "a_ult", "a_prec", "eta", "attesa")
+    for r in st.data_rows("e"):
+        if str(st.get(r, "note")).startswith(NOTA_RIGA_SOLO_SCHEDA) and all(st.get(r, k) in ("", None) for k in valori):
+            for k in chiavi:
+                st.set(r, k, "")
+            rep["righe_vuote_rimosse"] += 1
+    if rep["righe_vuote_rimosse"]:
+        registra("STATISTICHE", "", "", "(righe vuote rimosse)", "", str(rep["righe_vuote_rimosse"]),
+                 "Righe senza alcun dato create da una versione precedente")
     if anni_eta:
         st.set_header("eta", f"Età media minore (anni, procedure {anni_eta.most_common(1)[0][0]})")
     if anni_att:
         st.set_header("attesa", f"Attesa media (mesi, procedure {anni_att.most_common(1)[0][0]})")
 
     # ---- registro
-    lines = _compact_log(log, now)
+    lines = _compatta_fonti(_compact_log(log, now), now)
     if len(lines) > MAX_LOG_LINES:
         extra = len(lines) - MAX_LOG_LINES
         lines = lines[:MAX_LOG_LINES] + [(now, "", "", "", "(riepilogo)", "", "", "", ORIGINE, "",

@@ -467,7 +467,8 @@ def sync(artifacts: dict, backend, now: dt.datetime, dry_run: bool = False) -> R
             fonti.set(row, "hash", f["hash"])
         fonti.set(row, "att", "SI"); fonti.set(row, "stato", "OK"); fonti.set(row, "ultimo", today)
     for url, row in f_by.items():
-        if url not in live_urls and fonti.get(row, "met") == "PARSER CAI" and fonti.get(row, "att") == "SI":
+        if (url not in live_urls and fonti.get(row, "met") == "PARSER CAI" and fonti.get(row, "att") == "SI"
+                and fonti.get(row, "tipo") in ("CAI ALBO", "CAI STATISTICHE")):      # le "CAI SCHEDA PAESE" sono del livello 2
             fonti.set(row, "att", "NO")
             fonti.set(row, "note", _append_note(fonti.get(row, "note"), f"Non più rilevata dal {today} (sostituita?)."))
             log("FONTI", "", "", "attiva", "SI", "NO", url)

@@ -141,11 +141,12 @@ def parse_lista(html: str, slug: str) -> list[dict]:
 # ------------------------------------------------------------------ scheda informativa
 _MAP = [
     ("req", ("requisiti degli aspiranti genitori adottivi", "requisiti degli aspiranti genitori",
-             "requisiti dei genitori adottivi", "requisiti delle coppie adottanti")),
+             "requisiti dei genitori adottivi", "requisiti delle coppie adottanti",
+             "requisiti per gli aspiranti genitori adottivi", "requisiti per gli aspiranti genitori")),
     ("minori", ("requisiti dei minori adottandi", "requisiti dei minori", "requisiti del minore")),
     ("procedura", ("passaggi della procedura",)),
     ("post_ad", ("post adozione", "postadozione", "post adozione e")),
-    ("autorita", ("autorita centrale", "autorita competente")),
+    ("autorita", ("autorita centrale", "autorita competente", "autorita centrali", "autorita competenti")),
     ("sn", ("minori con bisogni speciali",)),
 ]
 _IGNORA = ("referenti", "procedura adottiva", "compiti e funzioni", "normativa di riferimento",
@@ -187,7 +188,9 @@ def parse_info(html: str) -> dict:
 
     sezioni, intro, cur = [], [], None
     for b in corpo:
-        titolo = b.kind == "p" and b.bold and len(b.text) <= 160
+        if not re.search(r"[A-Za-z0-9À-ÿ]", b.text):
+            continue                      # blocchi fatti solo di simboli (es. un "*" isolato)
+        titolo = b.kind == "p" and b.bold and len(b.text) <= 160 and re.search(r"[A-Za-zÀ-ÿ]", b.text) is not None
         if titolo:
             tn = _norm(b.text)
             noto = bool(_campo(tn)) or any(tn.startswith(x) for x in _IGNORA)
